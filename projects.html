@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผลงานและโครงงาน — Prommin Buaphan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Prommin Buaphan<span class="dot">.</span></a>
+    <div class="nav-right">
+      <nav class="links">
+        <a href="index.html#about" data-i18n="nav-about">ประวัติ</a>
+        <a href="projects.html" data-i18n="nav-projects" aria-current="page">ผลงานและโครงงาน</a>
+        <a href="certificates.html" data-i18n="nav-certs">รางวัล</a>
+        <a href="activities.html" data-i18n="nav-activities">กิจกรรม</a>
+        <a href="#contact" data-i18n="nav-contact">ติดต่อ</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button type="button" data-lang="th" class="active">TH</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="projects">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow" data-i18n="projects-eyebrow">ผลงานและโครงงาน</span>
+        <h2 data-i18n="projects-h2">งานวิจัยและโปรเจกต์</h2>
+      </div>
+      <p data-i18n="projects-sub">จากวิทยานิพนธ์หลักด้าน Deep Learning ไปจนถึงเครื่องมือออกแบบด้วยการคำนวณเชิงวิวัฒนาการ และงานประยุกต์กับปัญหาจริง</p>
+    </div>
+
+    <div class="featured-card reveal">
+      <div class="icon-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="1"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+      </div>
+      <div>
+        <span class="tag-pill" data-i18n="featured-tag">วิทยานิพนธ์ปริญญาโท</span>
+        <h3 data-i18n="featured-h3">เปรียบเทียบ CNN, GNN และ LSTM สำหรับการแก้โจทย์ซูโดกุ</h3>
+        <p data-i18n="featured-p">
+          งานวิจัยหลักที่เปรียบเทียบสถาปัตยกรรมโครงข่ายประสาทเทียมสามแบบบนชุดข้อมูลซูโดกุที่เก็บเอง 5 ระดับความยาก
+          เน้นวิเคราะห์ per-difficulty degradation ของแต่ละสถาปัตยกรรมเมื่อข้อจำกัดของปัญหาเข้มงวดขึ้น
+          ต่อยอดจากโครงสร้างงานของ Jana et al. (2025) และอ้างอิงงานร่วมสมัยอย่าง ConsFormer และ HRM
+        </p>
+        <div class="chip-row">
+          <span class="chip">CNN</span>
+          <span class="chip">GNN</span>
+          <span class="chip">LSTM</span>
+          <span class="chip">Constraint Satisfaction</span>
+          <span class="chip">Self-collected Dataset</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-grid" id="project-grid">
+      <a class="project-card reveal project-card-link" href="https://youtu.be/veMDHfKhnWs" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="12" cy="18" r="2.6"/><path d="M8.2 7.6L10.5 15.5M15.8 7.6L13.5 15.5M8.6 6H15.4"/></svg>
+        </div>
+        <h4 data-i18n="card1-h">ConstraintDesignerGA — ออกแบบโจทย์ซูโดกุด้วย ILP+GA</h4>
+        <p data-i18n="card1-p">เครื่องมือออกแบบโจทย์แบบหลายวัตถุประสงค์ด้วย GA ผ่าน DEAP คลิกเพื่อดูคลิปบน YouTube</p>
+        <div class="chip-row"><span class="chip">GA</span><span class="chip">DEAP</span><span class="chip">Genetic Algorithm</span><span class="chip">YouTube</span></div>
+      </a>
+
+      <a class="project-card reveal project-card-link" href="https://youtu.be/fL-KUF9qpgQ?si=2f3zaPtfiPMBeSIO" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-2-7-6-7-10a7 7 0 0 1 14 0c0 4-3 8-7 10z"/><path d="M12 21V9"/></svg>
+        </div>
+        <h4 data-i18n="card3-h">GeoAI ตรวจจับจุดความร้อนด้วย GEE + ML</h4>
+        <p data-i18n="card3-p">ดึงข้อมูลผ่าน Google Earth Engine → โมเดล ML → แดชบอร์ดบนเว็บ คลิกเพื่อดูคลิปบน YouTube</p>
+        <div class="chip-row"><span class="chip">Google Earth Engine</span><span class="chip">Remote Sensing</span><span class="chip">YouTube</span></div>
+      </a>
+
+      <div class="project-card reveal">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V9M11 19V4M18 19v-7"/><line x1="3" y1="19" x2="21" y2="19"/></svg>
+        </div>
+        <h4 data-i18n="card4-h">วัดขีดจำกัดของ Classical ML บนโจทย์ซูโดกุ</h4>
+        <p data-i18n="card4-p">เปรียบเทียบ Random Forest, SVM และ k-NN บนโจทย์ซูโดกุ เพื่อตั้งเป็นเส้นฐานเชิงประจักษ์ก่อนต่อยอดสู่โมเดล Deep Learning</p>
+        <div class="chip-row"><span class="chip">Random Forest</span><span class="chip">SVM</span><span class="chip">k-NN</span></div>
+      </div>
+
+      <a class="project-card reveal project-card-link" href="https://drive.google.com/file/d/1whfKoFcXXGpMDXD4VnGPcU9FjySV8djs/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+        <div class="icon-badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20v-6M8.5 17a5 5 0 0 1 0-8M15.5 17a5 5 0 0 0 0-8M5.5 20a9 9 0 0 1 0-14M18.5 20a9 9 0 0 0 0-14"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h4 data-i18n="card6-h">ออกแบบเครือข่าย LoRaWAN และปรับปรุงประสิทธิภาพด้วย AI สำหรับติดตามรถบัสในมหาวิทยาลัย</h4>
+        <p data-i18n="card6-p">ออกแบบเครือข่าย LoRaWAN สำหรับระบบติดตามรถรับส่งภายในมหาวิทยาลัย ส่วนหนึ่งของแนวคิด Smart Campus ที่ มก.ฉกส. คลิกเพื่อดูคลิปบน YouTube</p>
+        <div class="chip-row"><span class="chip">LoRaWAN</span><span class="chip">OMNeT++</span><span class="chip">IoT</span><span class="chip">YouTube</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="image-modal" aria-hidden="true">
+  <button class="modal-nav prev" type="button" aria-label="ดูภาพก่อนหน้า">&#10094;</button>
+  <button class="modal-nav next" type="button" aria-label="ดูภาพถัดไป">&#10095;</button>
+  <span class="modal-counter" id="modal-counter">1 / 1</span>
+  <span class="modal-close" aria-label="Close">&times;</span>
+  <img class="modal-content" id="expanded-img" alt="Expanded Photo">
+</div>
+
+<footer id="contact">
+  <div class="container">
+    <span class="eyebrow" style="color:#AEB6E0;" data-i18n="contact-eyebrow">ที่อยู่ติดต่อ</span>
+    <h2 data-i18n="contact-h2">สนใจร่วมงานวิจัยหรือพูดคุยเรื่องโปรเจกต์?</h2>
+    <p class="lede" data-i18n="contact-lede">เปิดรับการพูดคุยเรื่องงานวิจัย ความร่วมมือ ส่งข้อความหรือติดต่อผ่านช่องทางด้านล่างได้เลยครับ</p>
+
+    <div class="contact-block">
+      <div class="contact-links">
+        <a href="mailto:prommin.b@ku.th">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          prommin.b@ku.th
+        </a>
+        <a href="tel:+66837735493">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-i18n="contact-phone">083-773-5493</span>
+        </a>
+        <a href="https://github.com/andrewillerr" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.15-1.11-1.46-1.11-1.46-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.69 0 3.85-2.35 4.7-4.58 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          github.com/andrewillerr
+        </a>
+      </div>
+
+      <div class="contact-address">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <span data-i18n="contact-address">
+          มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร<br>
+          59 หมู่ 1 ถ.วปรอ 366 ตำบลเชียงเครือ อำเภอเมือง จังหวัดสกลนคร 47000
+        </span>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      <span>© 2026 Prommin Buaphan — Portfolio</span>
+      <span>CPE9</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
