@@ -212,6 +212,7 @@
     height: 224px;
     border-radius: 20px;
     object-fit: cover;
+    object-position: top center;
     border: 1px solid var(--line);
     box-shadow: 0 20px 38px -16px rgba(22,35,27,0.4);
   }
