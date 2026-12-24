@@ -1,6 +1,4 @@
 (function(){
-  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
   var solved = [
     [5,3,4,6,7,8,9,1,2],[6,7,2,1,9,5,3,4,8],[1,9,8,3,4,2,5,6,7],
     [8,5,9,7,6,1,4,2,3],[4,2,6,8,5,3,7,9,1],[7,1,3,9,2,4,8,5,6],
@@ -13,7 +11,6 @@
   ];
   var gridEl = document.getElementById('sudoku-grid');
   if (gridEl){
-    var fillIndex = 0;
     for (var r=0; r<9; r++){
       for (var c=0; c<9; c++){
         var cell = document.createElement('div');
@@ -26,16 +23,12 @@
         } else {
           cell.className += ' filled';
           cell.textContent = solved[r][c];
-          if (prefersReduced){ cell.style.opacity = 1; cell.style.transform = 'scale(1)'; }
-          else { cell.style.animationDelay = (fillIndex * 45) + 'ms'; }
-          fillIndex++;
         }
         gridEl.appendChild(cell);
       }
     }
   }
 
-  var revealEls = document.querySelectorAll('.reveal, .project-card, .cert-card');
   var modal = document.getElementById('image-modal');
   var expandedImg = document.getElementById('expanded-img');
   var modalCounter = document.getElementById('modal-counter');
@@ -45,17 +38,6 @@
   var certImages = document.querySelectorAll('.cert-card .cert-media-main, .cert-card > img');
   var modalImages = [];
   var activeModalIndex = 0;
-
-  if ('IntersectionObserver' in window && !prefersReduced){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add('in-view'); });
-  }
 
   function initCardMedia(){
     var cards = document.querySelectorAll('.cert-card');
@@ -133,6 +115,11 @@
   initCardMedia();
 
   filterBtns.forEach(function(btn) {
+    // Hide categories that have no cards yet
+    var f = btn.getAttribute('data-filter');
+    var grid = document.getElementById(btn.getAttribute('data-target'));
+    btn.hidden = f !== 'all' && !!grid && !grid.querySelector('[data-category="' + f + '"]');
+
     btn.addEventListener('click', function() {
       var filterGroup = this.closest('.filter-tabs');
       if (!filterGroup) return;
@@ -149,7 +136,6 @@
       cards.forEach(function(card) {
         if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
           card.classList.remove('hidden');
-          card.classList.add('in-view');
         } else {
           card.classList.add('hidden');
         }
@@ -291,130 +277,144 @@
   })();
 
   /* ============ TH / EN TOGGLE ============ */
+  // English text only. Thai lives in the HTML: applyLang() restores it from there,
+  // and any key missing here simply keeps its original text in both languages.
   var dict = {
-    'nav-about':    { th:'ประวัติ', en:'Profile' },
-    'nav-projects': { th:'ผลงานและโครงงาน', en:'Works & Projects' },
-    'nav-certs':    { th:'รางวัล', en:'Awards' },
-    'nav-activities': { th:'กิจกรรม', en:'Activities' },
-    'nav-contact':  { th:'ติดต่อ', en:'Contact Info' },
+    'nav-about': { en:'Profile' },
+    'nav-projects': { en:'Works & Projects' },
+    'nav-certs': { en:'Awards' },
+    'nav-activities': { en:'Activities' },
+    'nav-contact': { en:'Contact Info' },
 
-    'hero-eyebrow': { th:' · .', en:' · Kasetsart University' },
-    'hero-h1': {
-      th:'พรหมมินทร์<span class="accent"> บัวพันธ์</span> - CPE',
-      en:'Prommin <span class="accent">Buaphan</span> - CPE'
-    },
-    'hero-lede': {
-      th:'นิสิตหลักสูตรวิศวกรรมคอมพิวเตอร์ ภาควิชาวิศวกรรมไฟฟ้าและคอมพิวเตอร์ คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร',
-      en:"Computer Engineering student, Department of Electrical and Computer Engineering, Faculty of Science and Engineering, Kasetsart University, Chalermphrakiat Sakon Nakhon Campus."
-    },
-    'cta-projects': { th:'ดูผลงานและโครงงาน', en:'View Works & Projects' },
-    'cta-contact':  { th:'ติดต่อ', en:'Contact Info' },
+    'hero-eyebrow': { en:'Kasetsart University · CPE' },
+    'hero-lede': { en:'Computer Engineering student, Department of Electrical and Computer Engineering, Faculty of Science and Engineering, Kasetsart University, Chalermphrakiat Sakon Nakhon Campus.' },
+    'hero-h1': { en:'Prommin Buaphan' },
 
-    'about-eyebrow': { th:'ประวัติส่วนตัว', en:'Profile' },
-    'about-h2': { th:'ประวัติ', en:'Profile' },
-    'about-p1': {
-      th:'สนใจการเปรียบเทียบสถาปัตยกรรมโครงข่ายประสาทเทียมเชิงประจักษ์ — ไม่ใช่แค่ว่าโมเดลไหน "แม่นกว่า" แต่คือ<strong>โมเดลไหนเสื่อมประสิทธิภาพช้าที่สุดเมื่อความซับซ้อนของปัญหาเพิ่มขึ้น</strong> งานวิจัยหลักใช้ชุดข้อมูลซูโดกุที่เก็บเอง 5 ระดับความยาก เพื่อวิเคราะห์ per-difficulty degradation ข้ามสถาปัตยกรรม CNN, GNN และ Transformer ซึ่งเป็นช่องว่างที่งานวิจัยส่วนใหญ่ยังไม่ได้ศึกษาอย่างเป็นระบบ',
-      en:"Focused on empirical comparison of neural network architectures — not just which model is 'more accurate,' but <strong>which one degrades the slowest as problem complexity increases</strong>. The core thesis uses a self-collected Sudoku dataset spanning five difficulty levels to analyze per-difficulty degradation across CNN, GNN, and Transformer architectures — a gap most existing research hasn't studied systematically."
-    },
-    'about-p2': {
-      th:'นอกเหนือจากงานวิทยานิพนธ์ ยังมีความสนใจต่อเนื่องด้าน<strong>การคำนวณเชิงวิวัฒนาการ</strong> (Genetic Algorithm) สำหรับปัญหาหลายวัตถุประสงค์ ตั้งแต่การออกแบบโจทย์ซูโดกุ ไปจนถึงการวางเส้นทางรถรับส่งในมหาวิทยาลัยและระบบมหาวิทยาลัยอัจฉริยะ',
-      en:"Beyond the thesis, there's an ongoing interest in <strong>evolutionary computation</strong> (Genetic Algorithms) for multi-objective problems — from designing Sudoku puzzle variants to routing university shuttle buses and building smart-campus systems."
-    },
-    'edu-h3': { th:'ประวัติการศึกษา', en:'Education' },
-    'edu-degree-bachelor': { th:'ปริญญาตรี — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)', en:"Bachelor's Degree — Kasetsart University, Chalermphrakiat Sakon Nakhon Campus" },
-    'edu-note-bachelor': { th:'หลักสูตร วศ.บ. วิศวกรรมคอมพิวเตอร์ · 2566 – ปัจจุบัน', en:'Bachelor of Engineering (Computer Engineering) · 2023 – Present' },
-    'edu-degree-master': { th:'ปริญญาโท — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)', en:"Master's Degree — Kasetsart University, Chalermphrakiat Sakon Nakhon Campus" },
-    'edu-note-master': { th:'หลักสูตร วศ.ม. วิศวกรรมไฟฟ้าและคอมพิวเตอร์ · 2569 – ปัจจุบัน', en:'Master of Engineering (Electrical and Computer Engineering) · 2026 – Present' },
+    'cta-projects': { en:'View Works & Projects' },
+    'cta-contact': { en:'Contact Info' },
 
-    'projects-eyebrow': { th:'ผลงานและโครงงาน', en:'Works & Projects' },
-    'projects-h2': { th:'งานวิจัยและโปรเจกต์', en:'Research & Projects' },
-    'projects-sub': { th:'จากวิทยานิพนธ์หลักด้าน Deep Learning ไปจนถึงเครื่องมือออกแบบด้วยการคำนวณเชิงวิวัฒนาการ และงานประยุกต์กับปัญหาจริง', en:'From the core Deep Learning thesis to tools built with evolutionary computation, and applications to real-world problems.' },
+    'edu-degree-bachelor': { en:'Bachelor\'s Degree — Kasetsart University, Chalermphrakiat Sakon Nakhon Campus' },
+    'edu-note-bachelor': { en:'Bachelor of Engineering (Computer Engineering) · 2023 – Present' },
+    'edu-degree-master': { en:'Master\'s Degree — Kasetsart University, Chalermphrakiat Sakon Nakhon Campus' },
+    'edu-note-master': { en:'Master of Engineering (Electrical and Computer Engineering) · 2026 – Present' },
+    'edu-degree-school': { en:'High School — Patumthep Witthayakarn School' },
+    'edu-note-school': { en:'Graduated in academic year 2022' },
+    'edu-h3': { en:'Education' },
 
-    'featured-tag': { th:'วิทยานิพนธ์ปริญญาโท', en:"Master's Thesis" },
-    'featured-h3': { th:'เปรียบเทียบ CNN, GNN และ LSTM สำหรับการแก้โจทย์ซูโดกุ', en:'Comparing CNN, GNN, and LSTM Architectures for Sudoku Solving' },
-    'featured-p': {
-      th:'งานวิจัยหลักที่เปรียบเทียบสถาปัตยกรรมโครงข่ายประสาทเทียมสามแบบบนชุดข้อมูลซูโดกุที่เก็บเอง 5 ระดับความยาก เน้นวิเคราะห์ per-difficulty degradation ของแต่ละสถาปัตยกรรมเมื่อข้อจำกัดของปัญหาเข้มงวดขึ้น ต่อยอดจากโครงสร้างงานของ Jana et al. (2025) และอ้างอิงงานร่วมสมัยอย่าง ConsFormer และ HRM',
-      en:'The core thesis comparing three neural network architectures on a self-collected Sudoku dataset spanning five difficulty levels. Focuses on per-difficulty degradation analysis across architectures as problem constraints tighten — extending the structural approach of Jana et al. (2025) and engaging with recent work like ConsFormer and HRM.'
-    },
+    'projects-sub': { en:'Deep learning publications, tools built with evolutionary computation, and applications to real-world problems.' },
+    'projects-h2': { en:'Research & Projects' },
+    'proj-h2': { en:'Projects' },
 
-    'card1-h': { th:'ConstraintDesignerGA — ออกแบบโจทย์ซูโดกุด้วย ILP+GA', en:'ConstraintDesignerGA — Designing Sudoku Puzzles with ILP+GA' },
-    'card1-p': { th:'เครื่องมือออกแบบโจทย์แบบหลายวัตถุประสงค์ด้วย GA ผ่าน DEAP', en:'A multi-objective Sudoku puzzle designer built with GA via DEAP' },
-    
-    'card3-h': { th:'GeoAI ตรวจจับจุดความร้อนด้วย GEE + ML', en:'GeoAI Hotspot Detection with GEE + ML' },
-    'card3-p': { th:'ดึงข้อมูลผ่าน Google Earth Engine → โมเดล ML → แดชบอร์ดบนเว็บ', en:'Data extraction via Google Earth Engine → ML model → Web dashboard.' },
-    
-    'card4-h': { th:'วัดขีดจำกัดของ Classical ML บนโจทย์ซูโดกุ', en:'Testing the Limits of Classical ML on Sudoku' },
-    'card4-p': { th:'เปรียบเทียบ Random Forest, SVM และ k-NN บนโจทย์ซูโดกุ เพื่อตั้งเป็นเส้นฐานเชิงประจักษ์ก่อนต่อยอดสู่โมเดล Deep Learning', en:'Comparing Random Forest, SVM, and k-NN on Sudoku to establish an empirical baseline before moving to deep learning models.' },
-    
-    'card6-h': { th:'ออกแบบเครือข่าย LoRaWAN และปรับปรุงประสิทธิภาพด้วย AI สำหรับติดตามรถบัสในมหาวิทยาลัย', en:'Designing a LoRaWAN Network and AI Optimization for University Bus Tracking' },
-    'card6-p': { th:'ออกแบบเครือข่าย LoRaWAN สำหรับระบบติดตามรถรับส่งภายในมหาวิทยาลัย ส่วนหนึ่งของแนวคิด Smart Campus ที่ มก.ฉกส.', en:'Designed a LoRaWAN network for a university shuttle-tracking system, part of a broader smart-campus initiative.' },
+    'skill-h2': { en:'Skills' },
+    'skill-iot': { en:'IoT & Hardware' },
+    'skill-lang': { en:'Programming Languages' },
+    'skill-tools': { en:'Web, Data & AI' },
 
-    'cert-eyebrow': { th:'ใบรับรอง & รางวัล', en:'Certifications & Awards' },
-    'cert-h2': { th:'Certifications & Awards', en:'Certifications & Awards' },
-    'cert-sub': { th:'รางวัลจากการแข่งขันทางวิชาการและการรับรองทักษะทางเทคโนโลยี (คลิกเพื่อขยายรูปภาพ)', en:'Academic competition awards and technology skill certifications. (Click to enlarge)' },
-    
-    'cert1-h': { th:'Super AI Engineer Season 5', en:'Super AI Engineer Season 5' },
-    'cert1-p': { th:'Foundation AI (Theory) Level — Artificial Intelligence Association of Thailand', en:'Foundation AI (Theory) Level — Artificial Intelligence Association of Thailand' },
-    
-    'cert2-h': { th:'Certificate of Competency (AI Literacy)', en:'Certificate of Competency (AI Literacy)' },
-    'cert2-p': { th:'AI Literacy for Power Users — TPQI &amp; Huawei Technologies', en:'AI Literacy for Power Users — TPQI &amp; Huawei Technologies' },
-    
-    'cert3-h': { th:'Certificate of Competency (AI Literacy)', en:'Certificate of Competency (AI Literacy)' },
-    'cert3-p': { th:'AI Literacy for Power Users — TPQI &amp; Huawei Technologies', en:'AI Literacy for Power Users — TPQI &amp; Huawei Technologies' },
-    
-    'cert4-h': { th:'First Honour Award', en:'First Honour Award' },
-    'cert4-p': { th:'KUSE AI Hackathon 2025 — Faculty of Science and Engineering, Kasetsart University', en:'KUSE AI Hackathon 2025 — Faculty of Science and Engineering, Kasetsart University' },
-    
-    'cert5-h': { th:'Finalist: Certificate of Achievement', en:'Finalist: Certificate of Achievement' },
-    'cert5-p': { th:'KU AIdeation Challenge 2024 — Kasetsart University &amp; SEAMEO STEM-ED', en:'KU AIdeation Challenge 2024 — Kasetsart University &amp; SEAMEO STEM-ED' },
+    'pub-h2': { en:'Publications' },
+    'pub-all': { en:'View all 8' },
+    'pub-sub': { en:'Deep learning research on forecasting and classification, from solar energy and crop prices to medicine and network security.' },
+    'pub-journal': { en:'Journal' },
+    'pub-conference': { en:'Conference' },
 
-    'act-eyebrow': { th:'ภาพทั้งหมด', en:'All Gallery' },
-    'act-h2': { th:'ภาพทั้งหมดตามหมวดหมู่', en:'Gallery by Categories' },
-    'act-sub': { 
-      th:'ภาพจากงานวิจัย การแข่งขัน ค่ายฝึกอบรม ชีวิตนักศึกษา และรางวัล ถูกจัดกลุ่มให้เห็นภาพรวมของเส้นทางการเรียนและการทำงานอย่างเป็นระบบ', 
-      en:'Images from research, competitions, training camps, student life, and awards are systematically grouped to showcase the learning and working journey.' 
-    },
-    
-    'filter-all': { th:'ทั้งหมด', en:'All' },
-    'filter-research': { th:'งานวิจัย', en:'Research' },
-    'filter-competition': { th:'การแข่งขัน', en:'Competitions' },
-    'filter-training': { th:'ค่าย/ฝึกอบรม', en:'Training/Camps' },
-    'filter-life': { th:'ชีวิตนักศึกษา', en:'Student Life' },
-    'filter-award': { th:'รางวัล', en:'Awards' },
+    'card1-h': { en:'ConstraintDesignerGA — Designing Sudoku Puzzles with ILP+GA' },
+    'card1-p': { en:'A multi-objective Sudoku puzzle designer built with GA via DEAP. Click to watch on YouTube.' },
+    'card3-h': { en:'GeoAI Hotspot Detection with GEE + ML' },
+    'card3-p': { en:'Data extraction via Google Earth Engine → ML model → Web dashboard. Click to watch on YouTube.' },
+    'card4-h': { en:'Testing the Limits of Classical ML on Sudoku' },
+    'card4-p': { en:'Comparing Random Forest, SVM, and k-NN on Sudoku to establish an empirical baseline before moving to deep learning models.' },
+    'card6-h': { en:'Designing a LoRaWAN Network and AI Optimization for University Bus Tracking' },
+    'card6-p': { en:'Designed a LoRaWAN network for a university shuttle-tracking system, part of a broader smart-campus initiative. Click to watch on YouTube.' },
 
-    'act1-h': { th:'iEECON2026 International Conference', en:'iEECON2026 International Conference' },
-    'act1-p': { 
-      th:'เข้าร่วมงานประชุมวิชาการนานาชาติทางวิศวกรรมไฟฟ้า ณ โรงแรม Brighton Grand พัทยา เพื่ออัปเดตเทคโนโลยีและพูดคุยกับผู้เชี่ยวชาญในอุตสาหกรรม (มีนาคม 2569)', 
-      en:'Attended the International Electrical Engineering Congress at Brighton Grand Hotel, Pattaya, to explore emerging technologies and network with industry experts (March 2026).' 
-    },
-    
-    'act2-h': { th:'KUSE AI Hackathon 2025', en:'KUSE AI Hackathon 2025' },
-    'act2-p': { 
-      th:'บรรยากาศการระดมสมองและทำงานร่วมกับทีม ภายใต้ความกดดันเพื่อพัฒนาระบบ AI ภายในเวลาที่จำกัด จนได้รับรางวัล First Honour', 
-      en:'Brainstorming and collaborating under pressure to develop an AI solution within a tight timeframe, leading to the First Honour Award.' 
-    },
-    
-    'act3-h': { th:'Senior Project / Research Presentation', en:'Senior Project / Research Presentation' },
-    'act3-p': { 
-      th:'นำเสนอความคืบหน้าโครงงานวิจัยด้านอัลกอริทึม (Metaheuristic & Genetic Algorithm) สำหรับการสร้างโจทย์ซูโดกุ', 
-      en:'Presenting research progress on Metaheuristic and Genetic Algorithms applied to multi-objective Sudoku puzzle generation.' 
-    },
+    'cert-sub': { en:'Academic competition awards and technology skill certifications. (Click to enlarge)' },
+    'cert1-h': { en:'Super AI Engineer Season 5' },
+    'cert1-p': { en:'Foundation AI (Theory) Level — Artificial Intelligence Association of Thailand' },
+    'cert-h2': { en:'Certifications & Awards' },
+    'cert2-h': { en:'Certificate of Competency (AI Literacy)' },
+    'cert2-p': { en:'AI Literacy for Power Users — TPQI &amp; Huawei Technologies' },
+    'cert3-h': { en:'Shoe Heating System for Eliminating Musty Odor' },
+    'cert3-p': { en:'Bronze Medal, I-New Gen Award 2024 — National Research Council of Thailand (NRCT)' },
+    'cert4-h': { en:'First Honour Award' },
+    'cert4-p': { en:'KUSE AI Hackathon 2025 — Faculty of Science and Engineering, Kasetsart University' },
+    'cert5-h': { en:'Finalist: Certificate of Achievement' },
+    'cert5-p': { en:'KU AIdeation Challenge 2024 — Kasetsart University &amp; SEAMEO STEM-ED' },
+    'cert6-h': { en:'Smart Bus System for Rural Areas' },
+    'cert6-p': { en:'Silver Medal, I-New Gen Award 2025 — National Research Council of Thailand (NRCT)' },
+    'cert7-h': { en:'Academic Affairs Assistant, Student Club of the Faculty of Science and Engineering' },
+    'cert7-p': { en:'Kasetsart University' },
+    'cert8-h': { en:'Executive Committee Member, Student Club of the Faculty of Science and Engineering' },
+    'cert8-p': { en:'Kasetsart University' },
+    'cert9-h': { en:'KU Startup BOOTCAMP for Entrepreneur 2025 Workshop' },
+    'cert9-p': { en:'Kasetsart University, Sriracha Campus' },
+    'cert11-h': { en:'KU Startup BOOTCAMP for Entrepreneur 2024' },
+    'cert11-p': { en:'Kasetsart University, Kamphaeng Saen Campus' },
+    'cert12-h': { en:'Student with Outstanding Work in Creativity and Innovation, Second Semester, Academic Year 2024' },
+    'cert12-p': { en:'Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus' },
+    'cert13-h': { en:'Outstanding Student in Creativity and Innovation, First Semester, Academic Year 2025' },
+    'cert13-p': { en:'Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus' },
+    'cert14-h': { en:'Academic Excellence, Cumulative GPA above 3.5, Academic Year 2023' },
+    'cert14-p': { en:'Kasetsart University' },
+    'cert15-h': { en:'Academic Excellence, Cumulative GPA above 3.5, Academic Year 2024' },
+    'cert15-p': { en:'Kasetsart University' },
+    'cert16-h': { en:'Honorable Mention — SDKU Best Practice Forum 2025, the Kasetsart University student affairs conference' },
+    'cert16-p': { en:'Applying STEAM4INNOVATOR principles with members of the Young Innovator Club, Student Club of the Faculty of Science and Engineering, Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus' },
+    'cert17-h': { en:'Founded the Young Innovator Club, Student Club of the Faculty of Science and Engineering (click)' },
+    'cert17-p': { en:'Faculty of Science and Engineering, Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus' },
+    'cert18-h': { en:'2nd Runner-up, Logo Design — NCSI : RSP Northeast 1 The Cyber Security Innovations' },
+    'cert18-p': { en:'Regional Science Park, Northeast 1 (Khon Kaen)' },
+    'cert19-p': { en:'“Gear Talent” 2023, an academic and modern-innovation competition organized by the Faculty of Engineering, Mahidol University, with the Council of Engineering Deans of Thailand and the national federation of engineering students' },
+    'cert20-h': { en:'Entry in the Sustainability category, Kasetsart University Sustainability (SDGs) Contest 2025 (click)' },
+    'cert20-p': { en:'Project: “SCISIAM” Remote Laboratory' },
+    'cert21-h': { en:'University Song Teaching and Creative Freshman Welcome Activities, Academic Year 2025 (click)' },
+    'cert21-p': { en:'First Prize (10,000 THB) — Student Club of the Faculty of Science and Engineering, Chalermphrakiat Sakon Nakhon Province Campus' },
+    'cert22-h': { en:'1st Runner-up, Innovation Pitching Competition (University Level) — FutureEd Fest 2025 (click)' },
+    'cert22-p': { en:'Team SciSiam · The Future of Learning: AI-Driven, Human-Centered, and Equitable for All' },
+    'cert23-h': { en:'Best of Track Award, Computational Intelligence — AUCC2025 (click)' },
+    'cert23-p': { en:'Research poster rated “Very Good” at the 13th Asia Undergraduate Conference on Computing, Uttaradit Rajabhat University' },
+    'cert-news': { en:'Read the faculty news' },
+    'cert24-h': { en:'Bronze Medal, Oral Presentation — UAMC2025 (click)' },
+    'cert24-p': { en:'“Applying AI and Comparing Models for Forecasting People Counts from Sensor Data in Public Transport for Smart Cities” — The 13th Undergraduate in Applied Mathematics Conference' },
+    'cert25-h': { en:'2nd Runner-up, SDGs-KUSE Challenge 2025 — Upgrading for SDGs and Popular Vote categories' },
+    'cert25-p': { en:'Project: “SCISIAM” Remote Laboratory — Faculty of Science and Engineering, KU CSC' },
 
-    'contact-eyebrow': { th:'ที่อยู่ติดต่อ', en:'Contact Info' },
-    'contact-h2': { th:'สนใจร่วมงานวิจัยหรือพูดคุยเรื่องโปรเจกต์?', en:'Interested in collaborating or discussing a project?' },
-    'contact-lede': { th:'เปิดรับการพูดคุยเรื่องงานวิจัย ความร่วมมือ หรือโอกาสด้าน AI/ML — ส่งข้อความหรือติดต่อผ่านช่องทางด้านล่างได้เลยครับ', en:'Open to conversations about research, collaboration, or AI/ML opportunities — feel free to reach out via the channels below.' },
-    'contact-phone': { th:'083-773-5493', en:'+66 83-773-5493' },
-    'contact-address': { 
-      th:'มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร<br>59 หมู่ 1 ถ.วปรอ 366 ตำบลเชียงเครือ อำเภอเมือง จังหวัดสกลนคร 47000', 
-      en:'Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus<br>59 Moo 1, Vor Por Ror Or 366 Rd., Chiang Khruea, Mueang, Sakon Nakhon 47000' 
-    }
+    'act-eyebrow': { en:'All Gallery' },
+    'act-sub': { en:'Images from research and academic conferences, competitions, training camps, student life, and awards are systematically grouped to showcase the learning and working journey.' },
+    'act1-h': { en:'iEECON2026 International Conference' },
+    'act1-p': { en:'Attended the International Electrical Engineering Congress at Brighton Grand Hotel, Pattaya, to explore emerging technologies and network with industry experts (March 2026).' },
+    'act-h2': { en:'Gallery by Categories' },
+    'act2-h': { en:'KUSE AI Hackathon 2025' },
+    'act2-p': { en:'Brainstorming and collaborating under pressure to develop an AI solution within a tight timeframe, leading to the First Honour Award.' },
+    'act3-h': { en:'I-New Gen Award 2024' },
+    'act3-p': { en:'Exhibition booth presenting the shoe heating system for eliminating musty odor' },
+    'act4-p': { en:'“Gear Talent” 2023, an academic and modern-innovation competition organized by the Faculty of Engineering, Mahidol University, with the Council of Engineering Deans of Thailand and the national federation of engineering students' },
+    'act5-p': { en:'Best of Track Award in Computational Intelligence, poster presentation' },
+    'act7-h': { en:'Kasetsart University Student Affairs Conference 2025 (click)' },
+    'act7-p': { en:'Applying STEAM4INNOVATOR principles with members of the Young Innovator Club, Student Club of the Faculty of Science and Engineering' },
+    'act10-h': { en:'Student Club of the Faculty of Science and Engineering (click)' },
+    'act10-p': { en:'Student Club of the Faculty of Science and Engineering' },
+    'act12-h': { en:'AI & Automation Workshop (click)' },
+    'act13-h': { en:'Workshop at Nakhon Phanom University (click)' },
+
+    'filter-all': { en:'All' },
+    'filter-research': { en:'Conferences & Research' },
+    'filter-competition': { en:'Competitions' },
+    'filter-training': { en:'Training/Camps' },
+    'filter-life': { en:'Student Organizations' },
+    'filter-award': { en:'Awards' },
+
+    'contact-lede': { en:'Open to conversations about research and collaboration — feel free to reach out via the channels below.' },
+    'contact-phone': { en:'+66 83-773-5493' },
+    'contact-address': { en:'Kasetsart University, Chalermphrakiat Sakon Nakhon Province Campus<br>59 Moo 1, Vor Por Ror Or 366 Rd., Chiang Khruea, Mueang, Sakon Nakhon 47000' },
+    'contact-h2': { en:'Interested in collaborating or discussing a project?' },
   };
+
+  var i18nEls = Array.from(document.querySelectorAll('[data-i18n]')).map(function(el){
+    return { el: el, th: el.innerHTML, entry: dict[el.getAttribute('data-i18n')] };
+  });
 
   function applyLang(lang){
     document.documentElement.lang = lang;
-    document.querySelectorAll('[data-i18n]').forEach(function(el){
-      var key = el.getAttribute('data-i18n');
-      if (dict[key] && dict[key][lang] !== undefined){ el.innerHTML = dict[key][lang]; }
+    i18nEls.forEach(function(item){
+      item.el.innerHTML = (lang === 'en' && item.entry) ? item.entry.en : item.th;
     });
     document.querySelectorAll('.lang-toggle button').forEach(function(btn){
       btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);

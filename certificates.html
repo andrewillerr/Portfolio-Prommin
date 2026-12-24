@@ -6,14 +6,14 @@
 <title>รางวัลและใบรับรอง — Prommin Buaphan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html">Prommin Buaphan<span class="dot">.</span></a>
+    <a class="logo" href="index.html">Prommin Buaphan</a>
     <div class="nav-right">
       <nav class="links">
         <a href="index.html#about" data-i18n="nav-about">ประวัติ</a>
@@ -30,15 +30,16 @@
   </div>
 </header>
 
+<div class="page-head">
+  <div class="container">
+    <h1 data-i18n="cert-h2">Certifications & Awards</h1>
+    <p data-i18n="cert-sub">รางวัลจากการแข่งขันทางวิชาการและการรับรองทักษะทางเทคโนโลยี (คลิกเพื่อขยายรูปภาพ)</p>
+  </div>
+</div>
+
 <section id="certificates">
   <div class="container">
-    <div class="section-head reveal">
-      <div>
-        <span class="eyebrow" data-i18n="cert-eyebrow">ใบรับรอง & รางวัล</span>
-        <h2 data-i18n="cert-h2">Certifications & Awards</h2>
-      </div>
-
-    <div class="filter-tabs reveal">
+    <div class="filter-tabs">
       <button class="filter-btn active" data-filter="all" data-target="cert-grid" data-i18n="filter-all">ทั้งหมด</button>
       <button class="filter-btn" data-filter="research" data-target="cert-grid" data-i18n="filter-research">งานประชุมวิชาการ/งานวิจัย</button>
       <button class="filter-btn" data-filter="competition" data-target="cert-grid" data-i18n="filter-competition">การแข่งขัน</button>
@@ -47,11 +48,8 @@
       <button class="filter-btn" data-filter="award" data-target="cert-grid" data-i18n="filter-award">รางวัล</button>
     </div>
 
-      <p data-i18n="cert-sub">รางวัลจากการแข่งขันทางวิชาการและการรับรองทักษะทางเทคโนโลยี (คลิกเพื่อขยายรูปภาพ)</p>
-    </div>
-
     <div class="cert-grid" id="cert-grid">
-      <div class="cert-card reveal" data-category="training" data-images="messageImage_1783605141437_0.jpg">
+      <div class="cert-card" data-category="training" data-images="messageImage_1783605141437_0.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="messageImage_1783605141437_0.jpg" alt="Super AI Engineer Season 5" loading="lazy">
         </div>
@@ -60,23 +58,25 @@
           <p data-i18n="cert1-p">Foundation AI (Theory) Level — Artificial Intelligence Association of Thailand</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="training" data-images="messageImage_1783605125128_0.jpg,messageImage_1783605110416_0.jpg">
+      <div class="cert-card" data-category="training" data-images="messageImage_1783605125128_0.jpg,messageImage_1783605110416_0.jpg">
         <div class="cert-info">
           <h4 data-i18n="cert2-h">Certificate of Competency (AI Literacy)</h4>
           <p data-i18n="cert2-p">AI Literacy for Power Users — TPQI &amp; Huawei Technologies</p>
           <span class="cert-id">ID: OSCN-0012/AI-000-0000-A-26/041008</span>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_566.png,width_447.png">
+      <div class="cert-card" data-category="competition" data-images="width_566.png,width_447.png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_566.png" alt="I NEW GEN 2024" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert3-h">การพัฒนาระบบความร้อนในรองเท้าเพื่อแก้ปัญหากลิ่นอับ</h4>
-          <p data-i18n="cert3-p"> Bronze Medal I NEW GEN 2024 โดย สำนักงานวิจัยแห่งชาติ</p>
+          <a class="cert-link" href="https://kuse.csc.ku.ac.th/article/1453" target="_blank" rel="noopener noreferrer">
+            <h4 data-i18n="cert3-h">การพัฒนาระบบความร้อนในรองเท้าเพื่อแก้ปัญหากลิ่นอับ</h4>
+          </a>
+          <p data-i18n="cert3-p">Bronze Medal I-New Gen Award 2024 โดย สำนักงานการวิจัยแห่งชาติ (วช.)</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="messageImage_1783605160078_0.jpg">
+      <div class="cert-card" data-category="competition" data-images="messageImage_1783605160078_0.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="messageImage_1783605160078_0.jpg" alt="KUSE AI Hackathon 2025" loading="lazy">
         </div>
@@ -85,7 +85,7 @@
           <p data-i18n="cert4-p">KUSE AI Hackathon 2025 — Faculty of Science and Engineering, Kasetsart University</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="messageImage_1783605150378_0.jpg">
+      <div class="cert-card" data-category="competition" data-images="messageImage_1783605150378_0.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="messageImage_1783605150378_0.jpg" alt="KU AIdeation Challenge 2024" loading="lazy">
         </div>
@@ -94,71 +94,71 @@
           <p data-i18n="cert5-p">KU AIdeation Challenge 2024 — Kasetsart University &amp; SEAMEO STEM-ED</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_565 (4).png,width_450 (1).png,22187_ระบบรถประจําทางอัจฉริยะสําหรับพื้นที่ชนบท_poster.jpg">
+      <div class="cert-card" data-category="competition" data-images="width_565 (4).png,width_450 (1).png,22187_ระบบรถประจําทางอัจฉริยะสําหรับพื้นที่ชนบท_poster.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="width_565 (4).png" alt="I NEW GEN 2025" loading="lazy">
         </div>
         <div class="cert-info">
           <h4 data-i18n="cert6-h">Smart bus system for rural areas</h4>
-          <p data-i18n="cert6-p">Silver Medal I NEW GEN 2025 โดย สำนักงานวิจัยแห่งชาติ</p>
+          <p data-i18n="cert6-p">Silver Medal I-New Gen Award 2025 โดย สำนักงานการวิจัยแห่งชาติ (วช.)</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="life" data-images="657144681_2134102397372955_8783152534275331005_n.jpg">
+      <div class="cert-card" data-category="life" data-images="657144681_2134102397372955_8783152534275331005_n.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="657144681_2134102397372955_8783152534275331005_n.jpg" alt="สโมสรนิสิต" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert7-h">ปฏิบัติงานด้านองค์กรนิสิต ผู้ช่วยฝ่ายวิชาการ สโมสรนิสิตคณะวิทยาศาสตร์และวิศวกรรม</h4>
+          <h4 data-i18n="cert7-h">ปฏิบัติงานด้านองค์กรนิสิต ผู้ช่วยฝ่ายวิชาการ สโมสรนิสิตคณะวิทยาศาสตร์และวิศวกรรมศาสตร์</h4>
           <p data-i18n="cert7-p">มหาวิทยาลัยเกษตรศาสตร์</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="life" data-images="660132224_2134702963979565_6594320679173679063_n.jpg">
+      <div class="cert-card" data-category="life" data-images="660132224_2134702963979565_6594320679173679063_n.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="660132224_2134702963979565_6594320679173679063_n.jpg" alt="สโมสรนิสิต" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert8-h">กรรมการบริหาร สโมสรนิสิตคณะวิทยาศาสตร์และวิศวกรรม</h4>
+          <h4 data-i18n="cert8-h">กรรมการบริหาร สโมสรนิสิตคณะวิทยาศาสตร์และวิศวกรรมศาสตร์</h4>
           <p data-i18n="cert8-p">มหาวิทยาลัยเกษตรศาสตร์</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="training" data-images="width_561.png">
+      <div class="cert-card" data-category="training" data-images="width_561.png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_561.png" alt="StartUP BoostCAMP" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert9-h">อบรมเชิงปฏิบัติการ KU StartUP BoostCAMP 2025</h4>
+          <h4 data-i18n="cert9-h">อบรมเชิงปฏิบัติการ KU Startup BOOTCAMP for Entrepreneur 2025</h4>
           <p data-i18n="cert9-p">มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตศรีราชา</p>
         </div>
       </div>
       
-      <div class="cert-card reveal" data-category="training" data-images="width_632.png">
+      <div class="cert-card" data-category="training" data-images="width_632.png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_632.png" alt="KU AI Bootcamp 2024" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert11-h">KU StartUP Bootcamp 2024</h4>
+          <h4 data-i18n="cert11-h">KU Startup BOOTCAMP for Entrepreneur 2024</h4>
           <p data-i18n="cert11-p">มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตกำแพงแสน</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="award" data-images="width_562.png">
+      <div class="cert-card" data-category="award" data-images="width_562.png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_562.png" alt="The best Innovation" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert12-h">นิสิตดีเด่น ด้านความคิดสร้างสรรค์และนวัตกรรม ปีการศึกษา2567</h4>
+          <h4 data-i18n="cert12-h">นิสิตที่มีผลงานดีเด่น ด้านความคิดสร้างสรรค์และนวัตกรรม ภาคปลาย ปีการศึกษา 2567</h4>
           <p data-i18n="cert12-p">มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="award" data-images="width_1080 (3).png">
+      <div class="cert-card" data-category="award" data-images="width_1080 (3).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (3).png" alt="The best Innovation2" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert13-h">นิสิตดีเด่น ด้านความคิดสร้างสรรค์และนวัตกรรม ปีการศึกษา 2568</h4>
+          <h4 data-i18n="cert13-h">นิสิตดีเด่น ด้านความคิดสร้างสรรค์และนวัตกรรม ภาคต้น ปีการศึกษา 2568</h4>
           <p data-i18n="cert13-p">มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="award" data-images="width_1080 (11).png">
+      <div class="cert-card" data-category="award" data-images="width_1080 (11).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (11).png" alt="เรียนดี" loading="lazy">
         </div>
@@ -167,7 +167,7 @@
           <p data-i18n="cert14-p">มหาวิทยาลัยเกษตรศาสตร์</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="award" data-images="width_1080 (2).png">
+      <div class="cert-card" data-category="award" data-images="width_1080 (2).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (2).png" alt="เรียนดี2" loading="lazy">
         </div>
@@ -176,16 +176,16 @@
           <p data-i18n="cert15-p">มหาวิทยาลัยเกษตรศาสตร์</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="life" data-images="width_960.png,Template Poster SDKU Best Practice Forum 2025 (841 x 1189 มม.).png">
+      <div class="cert-card" data-category="life" data-images="width_960.png,Template Poster SDKU Best Practice Forum 2025 (841 x 1189 มม.).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_960.png" alt="best YIC" loading="lazy">
         </div>
         <div class="cert-info">
-          <h4 data-i18n="cert16-h">รางวัลชมเชย ในงานประชุมวิชาการด้านองค์กรนิสิตมหาวิทยาลัยเกษตรศาสตร์ ปี 2568</h4>
+          <h4 data-i18n="cert16-h">รางวัลชมเชย ในการประชุมวิชาการด้านกิจการนิสิตมหาวิทยาลัยเกษตรศาสตร์ ปี 2568 (SDKU Best Practice Forum 2025)</h4>
           <p data-i18n="cert16-p">ประยุกต์ใช้หลักการ STEAM4INNOVATOR กับสมาชิกชุมนุมนวัตกรรุ่นเยาว์ สโมสรนิสิตคณะวิทยาศาสตร์และวิศวกรรมศาสตร์ คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="life" data-images="logoyic.jpg">
+      <div class="cert-card" data-category="life" data-images="logoyic.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="logoyic.jpg" alt="Yic" loading="lazy">
         </div>
@@ -196,7 +196,7 @@
           <p data-i18n="cert17-p">คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_1080 (9).png">
+      <div class="cert-card" data-category="competition" data-images="width_1080 (9).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (9).png" alt="Logo competition" loading="lazy">
         </div>
@@ -205,7 +205,7 @@
           <p data-i18n="cert18-p">อุทยานวิทยาศาสตร์ภูมิภาค ภาคตะวันออกเฉียงเหนือ 1 (จ.ขอนแก่น)</p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_1080 (12).png">
+      <div class="cert-card" data-category="competition" data-images="width_1080 (12).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (12).png" alt="Geartalent" loading="lazy">
         </div>
@@ -213,11 +213,11 @@
           <a class="cert-link" href="https://www.eg.mahidol.ac.th/egmu/all-news/3781-gear-talent-project-an-academic-competition-showcasing-modern-innovation-for-the-academic-year-2023.html" target="_blank" rel="noopener noreferrer">
             <h4 data-i18n="cert19-h">Gear Talent Bronze Award: Smart Bus System for Rural Areas  (click)</h4>
           </a>
-          <p data-i18n="cert19-p">คณะวิศวกรรมศาสตร์ ม.มหิดล ร่วมกับ สภาคณบดีแห่งประเทศไทย และสหพันธ์นิสิตนักศึกษาวิศวกรรมศาสตร์ แห่งประเทศไทย (สนวท.) จัดโครงการ “Gear Talent” การแข่งขันทางด้านวิชาการ และนวัตกรรมสมัยใหม่ ประจำปีการศึกษา 2566
+          <p data-i18n="cert19-p">คณะวิศวกรรมศาสตร์ ม.มหิดล ร่วมกับ สภาคณบดีคณะวิศวกรรมศาสตร์แห่งประเทศไทย และสหพันธ์นิสิตนักศึกษาคณะวิศวกรรมศาสตร์แห่งประเทศไทย (สนวท.) จัดโครงการ “Gear Talent” การแข่งขันทางด้านวิชาการ และนวัตกรรมสมัยใหม่ ประจำปีการศึกษา 2566
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_1080 (4).png,width_450 (2).png">
+      <div class="cert-card" data-category="competition" data-images="width_1080 (4).png,width_450 (2).png">
         <div class="cert-media">
           <img class="cert-media-main" src="width_1080 (4).png" alt="Geartalent" loading="lazy">
         </div>
@@ -227,17 +227,17 @@
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_565 (2).png,width_565 (3).png">
+      <div class="cert-card" data-category="competition" data-images="width_565 (2).png,width_565 (3).png">
         <div class="cert-media">
-          <img class="cert-media-main" src="width_565 (2).png" alt="Geartalent" loading="lazy">
+          <img class="cert-media-main" src="width_565 (2).png" alt="SDGs-KUSE Challenge 2025" loading="lazy">
         </div>
         <div class="cert-info">
-            <h4 data-i18n="cert20-h">โครงการประกวดผลงานด้านความยั่งยืน(SDGs) คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มก.ฉกส. (click)</h4>
-          <p data-i18n="cert20-p">รางวัลชมเชย ชื่อผลงาน “SCISIAM” Remote Laboratory</p>
+            <h4 data-i18n="cert25-h">รองชนะเลิศอันดับ 2 SDGs-KUSE Challenge 2025 ประเภท Upgrading for SDGs และประเภท Popular Vote</h4>
+          <p data-i18n="cert25-p">ผลงาน “SCISIAM” Remote Laboratory (ไซสยาม : รีโมทแล็บ) — คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มก.ฉกส.</p>
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="life" data-images="smo.jpg">
+      <div class="cert-card" data-category="life" data-images="smo.jpg">
         <div class="cert-media">
           <img class="cert-media-main" src="smo.jpg" alt="Geartalent" loading="lazy">
         </div>
@@ -249,39 +249,40 @@
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="competition" data-images="width_1080 (6).png">
+      <div class="cert-card" data-category="competition" data-images="width_1080 (6).png">
         <div class="cert-media">
-          <img class="cert-media-main" src="width_1080 (6).png" alt="Geartalent" loading="lazy">
+          <img class="cert-media-main" src="width_1080 (6).png" alt="FutureEd Fest 2025" loading="lazy">
         </div>
         <div class="cert-info">
           <a class="cert-link" href="https://canva.link/3p6jobqwavhqlkh" target="_blank" rel="noopener noreferrer">
-            <h4 data-i18n="cert22-h">Future (click)</h4>
+            <h4 data-i18n="cert22-h">รองชนะเลิศอันดับ 1 การแข่งขันนวัตกรรม Pitching ระดับนักศึกษา — FutureEd Fest 2025 (click)</h4>
           </a>
-          <p data-i18n="cert22-p">Fested</p>
+          <p data-i18n="cert22-p">ทีม SciSiam · The Future of Learning: AI-Driven, Human-Centered, and Equitable for All</p>
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="research" data-images="width_1080 (6).png">
+      <div class="cert-card" data-category="research" data-images="width_1080 (14).png">
         <div class="cert-media">
-          <img class="cert-media-main" src="width_1080 (14).png" alt="Geartalent" loading="lazy">
+          <img class="cert-media-main" src="width_1080 (14).png" alt="AUCC2025" loading="lazy">
         </div>
         <div class="cert-info">
           <a class="cert-link" href="https://drive.google.com/drive/folders/1VVsy2yH-BEpqLmjM_eJdvwpN7tPFfEUp?usp=drive_link" target="_blank" rel="noopener noreferrer">
-            <h4 data-i18n="cert23-h">AUCC2025 (click)</h4>
+            <h4 data-i18n="cert23-h">รางวัลผลงานระดับดีเด่น (Best of Track) ด้านความฉลาดทางการคำนวณ — AUCC2025 (click)</h4>
           </a>
-          <p data-i18n="cert23-p">AUCC2025</p>
+          <p data-i18n="cert23-p">นำเสนอบทความวิจัยแบบโปสเตอร์ ระดับดีมาก (Very Good) การประชุมวิชาการระดับปริญญาตรีด้านคอมพิวเตอร์ภูมิภาคเอเชีย ครั้งที่ 13 ณ มหาวิทยาลัยราชภัฏอุตรดิตถ์</p>
+          <a class="cert-news" href="https://kuse.csc.ku.ac.th/article/2112" target="_blank" rel="noopener noreferrer" data-i18n="cert-news">อ่านข่าวจากคณะ</a>
              </p>
         </div>
       </div>
-      <div class="cert-card reveal" data-category="research" data-images="width_966.png,width_464.png">
+      <div class="cert-card" data-category="research" data-images="width_966.png,width_464.png">
         <div class="cert-media">
-          <img class="cert-media-main" src="width_966.png" alt="Geartalent" loading="lazy">
+          <img class="cert-media-main" src="width_966.png" alt="UAMC2025" loading="lazy">
         </div>
         <div class="cert-info">
           <a class="cert-link" href="https://drive.google.com/drive/folders/1sKUGM68hi-xAh_LLkM63XgSDC77nqyi9?usp=sharing" target="_blank" rel="noopener noreferrer">
-            <h4 data-i18n="cert24-h">UAMC2025 (click)</h4>
+            <h4 data-i18n="cert24-h">รางวัลระดับเหรียญทองแดง การนำเสนอผลงานแบบบรรยาย — UAMC2025 (click)</h4>
           </a>
-          <p data-i18n="cert24-p">UAMC2025</p>
+          <p data-i18n="cert24-p">เรื่อง “การประยุกต์ใช้ AI และเปรียบเทียบโมเดลการพยากรณ์จำนวนคนด้วยข้อมูลจากเซนเซอร์ในระบบขนส่งสาธารณะสำหรับเมืองอัจฉริยะ” การประชุมวิชาการระดับปริญญาตรีด้านคณิตศาสตร์ประยุกต์ ครั้งที่ 13</p>
              </p>
         </div>
       </div>
@@ -301,7 +302,6 @@
 
 <footer id="contact">
   <div class="container">
-    <span class="eyebrow" style="color:#AEB6E0;" data-i18n="contact-eyebrow">ที่อยู่ติดต่อ</span>
     <h2 data-i18n="contact-h2">สนใจร่วมงานวิจัยหรือพูดคุยเรื่องโปรเจกต์?</h2>
     <p class="lede" data-i18n="contact-lede">เปิดรับการพูดคุยเรื่องงานวิจัย ความร่วมมือ ส่งข้อความหรือติดต่อผ่านช่องทางด้านล่างได้เลยครับ</p>
 

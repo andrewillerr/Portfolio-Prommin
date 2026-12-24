@@ -6,14 +6,14 @@
 <title>Prommin Buaphan — Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <header class="site-nav">
   <div class="nav-inner">
-    <a class="logo" href="index.html">Prommin Buaphan<span class="dot">.</span></a>
+    <a class="logo" href="index.html">Prommin Buaphan</a>
     <div class="nav-right">
       <nav class="links">
         <a href="index.html#about" data-i18n="nav-about">ประวัติ</a>
@@ -31,76 +31,113 @@
 </header>
 
 <section id="home" class="hero">
-  <div class="container hero-grid-layout">
-    <div>
-      <span class="eyebrow" data-i18n="hero-eyebrow"> · KU.CSC</span>
-      
-      <h1 data-i18n="hero-h1">พรหมมินทร์<span class="accent"> บัวพันธ์</span> - CPE</h1>
+  <div class="container hero-layout">
+    <div class="hero-text">
+      <span class="eyebrow" data-i18n="hero-eyebrow">KU.CSC · CPE</span>
+      <h1 data-i18n="hero-h1">พรหมมินทร์ บัวพันธ์</h1>
       <p class="lede" data-i18n="hero-lede">
         นิสิตหลักสูตรวิศวกรรมคอมพิวเตอร์ ภาควิชาวิศวกรรมไฟฟ้าและคอมพิวเตอร์ คณะวิทยาศาสตร์และวิศวกรรมศาสตร์ มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร
+      </p>
+      <p class="who">
+        B.Eng. Student — Computer Engineering<br>
+        Master's Student — Electrical and Computer Engineering
       </p>
       <div class="cta-row">
         <a href="projects.html" class="btn btn-primary" data-i18n="cta-projects">ดูผลงานและโครงงาน</a>
         <a href="#contact" class="btn btn-ghost" data-i18n="cta-contact">ติดต่อ</a>
       </div>
-
-      <div class="avatar-row">
-        <div class="avatar-frame">
-          <img class="avatar" alt="รูปโปรไฟล์ Prommin Buaphan" src="width_533 (1).jpg">
-        </div>
-        <div class="who">
-          <strong>Prommin Buaphan</strong>
-          B.Eng. Student — Computer Engineering<br>
-          Master's Student — Electrical and Computer Engineering
-        </div>
-      </div>
     </div>
-
-    <div class="hero-visual">
-      <div class="difficulty-legend">
-        <span class="cap">Beginner → Expert</span>
-        <div class="legend-bar">
-          <span style="background:var(--band-1)"></span>
-          <span style="background:var(--band-2)"></span>
-          <span style="background:var(--band-3)"></span>
-          <span style="background:var(--band-4)"></span>
-          <span style="background:var(--band-5)"></span>
-        </div>
-      </div>
-      <div class="sudoku-wrap">
-        <div class="sudoku" id="sudoku-grid" aria-hidden="true"></div>
-      </div>
-    </div>
+    <div class="portrait"><img alt="รูปโปรไฟล์ Prommin Buaphan" src="width_533 (1).jpg" width="533" height="800"></div>
   </div>
 </section>
 
 <section id="about">
   <div class="container about-layout">
-    <div>
-      <span class="eyebrow" data-i18n="about-eyebrow">ประวัติส่วนตัว</span>
-      <h2 data-i18n="about-h2">ประวัติ</h2>
-    </div>
-    <div class="about-body reveal">
-      <h3 data-i18n="edu-h3" style="margin-top: 32px; margin-bottom: 16px; font-size: 20px;">ประวัติการศึกษา</h3>
-      <div class="edu-card reveal">
-        <div class="icon-badge">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 9 12 4 2 9l10 5 10-5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
-        </div>
-        <div>
-          <div class="edu-text">
-            <strong data-i18n="edu-degree-school">มัธยมศึกษา — โรงเรียนปทุมเทพวิทยาคาร</strong>
-            <span data-i18n="edu-note-school" style="display:block; margin-bottom:8px;">จบปีการศึกษา 2565</span>
-          </div>
-          <div class="edu-text">
-            <strong data-i18n="edu-degree-bachelor">ปริญญาตรี — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)</strong>
-            <span data-i18n="edu-note-bachelor" style="display:block; margin-bottom:8px;">หลักสูตร วศ.บ. วิศวกรรมคอมพิวเตอร์ · 2566 – ปัจจุบัน</span>
-          </div>
-          <div class="edu-text">
-            <strong data-i18n="edu-degree-master">ปริญญาโท — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)</strong>
-            <span data-i18n="edu-note-master">หลักสูตร วศ.ม. วิศวกรรมไฟฟ้าและคอมพิวเตอร์ · 2569 – ปัจจุบัน</span>
-          </div>
-        </div>
+    <h2 data-i18n="edu-h3">ประวัติการศึกษา</h2>
+    <ol class="edu-list">
+      <li>
+        <strong data-i18n="edu-degree-master">ปริญญาโท — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)</strong>
+        <span data-i18n="edu-note-master">หลักสูตร วศ.ม. วิศวกรรมไฟฟ้าและคอมพิวเตอร์ · 2569 – ปัจจุบัน</span>
+      </li>
+      <li>
+        <strong data-i18n="edu-degree-bachelor">ปริญญาตรี — มหาวิทยาลัยเกษตรศาสตร์ วิทยาเขตเฉลิมพระเกียรติ จังหวัดสกลนคร (มก.ฉกส.)</strong>
+        <span data-i18n="edu-note-bachelor">หลักสูตร วศ.บ. วิศวกรรมคอมพิวเตอร์ · 2566 – ปัจจุบัน</span>
+      </li>
+      <li>
+        <strong data-i18n="edu-degree-school">มัธยมศึกษา — โรงเรียนปทุมเทพวิทยาคาร</strong>
+        <span data-i18n="edu-note-school">จบปีการศึกษา 2565</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="skills">
+  <div class="container about-layout">
+    <h2 data-i18n="skill-h2">ทักษะ</h2>
+    <dl class="skill-list">
+      <div>
+        <dt data-i18n="skill-iot">IoT และฮาร์ดแวร์</dt>
+        <dd class="chip-row"><span class="chip">NodeMCU</span><span class="chip">Arduino</span><span class="chip">Raspberry Pi</span><span class="chip">LoRa</span><span class="chip">GSM</span><span class="chip">Wi-Fi</span><span class="chip">Bluetooth</span></dd>
       </div>
+      <div>
+        <dt data-i18n="skill-lang">ภาษาโปรแกรม</dt>
+        <dd class="chip-row"><span class="chip">Python</span><span class="chip">C++</span><span class="chip">Java</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">PHP</span><span class="chip">Dart</span><span class="chip">Go</span></dd>
+      </div>
+      <div>
+        <dt data-i18n="skill-tools">เว็บ ข้อมูล และ AI</dt>
+        <dd class="chip-row"><span class="chip">TensorFlow</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">Django</span><span class="chip">MySQL</span><span class="chip">Google Cloud</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="pubs">
+  <div class="container">
+    <div class="row-head">
+      <h2 data-i18n="pub-h2">ผลงานตีพิมพ์</h2>
+      <a href="projects.html#publications" data-i18n="pub-all">ดูทั้งหมด 8 ชิ้น</a>
+    </div>
+    <p class="section-sub" data-i18n="pub-sub">งานวิจัยด้าน Deep Learning สำหรับการพยากรณ์และจำแนกข้อมูล ตั้งแต่พลังงานแสงอาทิตย์ ราคาสินค้าเกษตร การแพทย์ ไปจนถึงความปลอดภัยเครือข่าย</p>
+    <ol class="pub-list">
+      <li>
+        <span class="pub-year">2026</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.1007/s11540-026-10175-z" target="_blank" rel="noopener noreferrer" lang="en">A Change-Aware Hybrid Difference Loss for Generalizable Potato Price Forecasting Across Unseen Markets in India</a>
+          <p><span data-i18n="pub-journal">วารสาร</span> · <cite lang="en">Potato Research, 70(1), 18</cite></p>
+          <p class="pub-authors" lang="en"><b>Prommin Buaphan</b>, Nitipon Pongphaw</p>
+        </div>
+      </li>
+      <li>
+        <span class="pub-year">2026</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.34133/jbioxresearch.0091" target="_blank" rel="noopener noreferrer" lang="en">Performance–Efficiency Trade-off Analysis of Hybrid Deep Learning Models for Heart Disease Prediction</a>
+          <p><span data-i18n="pub-journal">วารสาร</span> · <cite lang="en">Journal of Bio-X Research, 9, 0091</cite></p>
+          <p class="pub-authors" lang="en"><b>Prommin Buaphan</b>, Nitipon Pongphaw</p>
+        </div>
+      </li>
+      <li>
+        <span class="pub-year">2026</span>
+        <div>
+          <a class="pub-title" href="https://doi.org/10.12982/JAMS.2026.036" target="_blank" rel="noopener noreferrer" lang="en">Comparative evaluation and interpretability analysis of modern CNN architectures for brain tumor MRI classification</a>
+          <p><span data-i18n="pub-journal">วารสาร</span> · <cite lang="en">Journal of Associated Medical Sciences, 59(2), 44–62</cite></p>
+          <p class="pub-authors" lang="en">Nitipon Pongphaw, <b>Prommin Buaphan</b></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="moments">
+  <div class="container">
+    <div class="row-head">
+      <h2 data-i18n="nav-activities">กิจกรรม</h2>
+      <a href="activities.html" data-i18n="act-eyebrow">ภาพทั้งหมด</a>
+    </div>
+    <div class="photo-row">
+      <a href="activities.html"><img src="kuseAI2.jpg" alt="KUSE AI Hackathon 2025" loading="lazy"></a>
+      <a href="activities.html"><img src="width_1600.jpg" alt="iEECON2026" loading="lazy"></a>
+      <a href="activities.html"><img src="width_1080.jpg" alt="I NEW GEN 2024" loading="lazy"></a>
+      <a href="activities.html"><img src="width_1600 (4).jpg" alt="สโมสรนิสิต" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -115,7 +152,6 @@
 
 <footer id="contact">
   <div class="container">
-    <span class="eyebrow" style="color:#AEB6E0;" data-i18n="contact-eyebrow">ที่อยู่ติดต่อ</span>
     <h2 data-i18n="contact-h2">สนใจร่วมงานวิจัยหรือพูดคุยเรื่องโปรเจกต์?</h2>
     <p class="lede" data-i18n="contact-lede">เปิดรับการพูดคุยเรื่องงานวิจัย ความร่วมมือ ส่งข้อความหรือติดต่อผ่านช่องทางด้านล่างได้เลยครับ</p>
 
