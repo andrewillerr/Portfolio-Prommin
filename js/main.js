@@ -400,6 +400,12 @@
     'act13-h': { en:'Workshop at Nakhon Phanom University (click)' },
     'act13-p': { en:'A KUSE Young Innovator Club workshop on microcontrollers and IoT at Nakhon Phanom University, introducing ESP32, Raspberry Pi, and Arduino boards, sensor selection, and hands-on wiring in small groups.' },
 
+    'act14-h': { en:'Master\'s Thesis Progress Report' },
+    'act14-p': { en:'Presented “Generating Sudoku Puzzles via Linear Programming and Optimizing Special Rules Placement” to the committee of the M.Eng. in Electrical and Computer Engineering, through a program that lets undergraduates study for a master\'s degree at the same time (November 2026).' },
+    'act15-p': { en:'Joined a National Innovation Agency (NIA) program, practicing the innovation process with the STEAM4INNOVATOR curriculum, brainstorming with a team, and presenting ideas (April 2026).' },
+    'act16-h': { en:'Assistant Trainer, AI for Teaching Materials' },
+    'act16-p': { en:'Assisted Asst. Prof. Dr. Keerati Maneesai, the lead trainer, at a training session on using AI to create teaching materials, held at the Secondary Educational Service Area Office Sakon Nakhon (July 2026).' },
+
     'filter-all': { en:'All' },
     'filter-research': { en:'Conferences & Research' },
     'filter-competition': { en:'Competitions' },
